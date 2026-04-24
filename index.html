@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جاهزة 🤔</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- GLOBAL FLOATING HEARTS (everywhere except video) -->
+<div class="hearts-global" id="hearts-global"></div>
+
+<!-- MUSIC PLAYER -->
+<div id="music-player">
+  <div class="player-art-wrap">
+    <!-- ضع رابط الصورة هنا -->
+    <img class="player-art" id="player-art" src="https://c.top4top.io/p_3736t5wvv1.jpg" alt="cover" onerror="this.style.background='linear-gradient(135deg,#e91e8c,#a855f7)';this.src=''">
+  </div>
+  <div class="player-info">
+    <div class="player-title-wrap">
+      <span class="player-title" id="player-title">كل سنة وانتي معايا يا حبيبي ❤️</span>
+    </div>
+    <div class="player-progress" id="player-progress" onclick="seekAudio(event)">
+      <div class="player-progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+  <div class="player-controls">
+    <button class="player-btn main-btn" id="play-pause-btn" onclick="togglePlay()">▶</button>
+  </div>
+</div>
+
+<!-- hidden audio -->
+<audio id="bg-audio">
+  <!-- ضع رابط الأغنية هنا -->
+  <source src="https://e.top4top.io/m_3736d5vhc1.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- LOADING -->
+<div id="loading-screen">
+  <div class="loading-title">ثواني يا روحي معلش 😅❤️</div>
+  <div class="spinner-wrap">
+    <div class="ring"></div><div class="ring ring-2"></div>
+    <div class="heart-center">💗</div>
+  </div>
+  <div class="loading-dots">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main-page">
+  <div class="card">
+    <div class="avatar-wrap"><div class="avatar-inner">🤔</div></div>
+    <div class="card-title">جاهزة 🤔</div>
+    <div class="card-sub">كل اللي هنا هيفضل بيني وبينك طول العمر ❤️</div>
+    <input class="name-input" id="name-input" type="text" placeholder="❤️اكتبي اسمك❤️" maxlength="20" />
+    <button class="confirm-btn" onclick="showResult()">دوسي هنا ياحياتي ❤️</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="hearts-result" id="hearts-result"></div>
+<div id="result-page">
+<!-- NEON BG EFFECTS (inside result page) -->
+<canvas id="neon-stars" style="position:fixed;inset:0;pointer-events:none;z-index:21;opacity:0;transition:opacity 1.5s ease;"></canvas>
+<div class="neon-orbs" id="neon-orbs" style="z-index:21;">
+  <div class="neon-orb" style="width:600px;height:600px;background:#e91e8c;opacity:.09;top:-150px;left:-150px;--dx:100px;--dy:80px;--ds:1.2;animation-duration:12s;"></div>
+  <div class="neon-orb" style="width:500px;height:500px;background:#a855f7;opacity:.10;bottom:-100px;right:-100px;--dx:-80px;--dy:-60px;--ds:1.15;animation-duration:10s;"></div>
+  <div class="neon-orb" style="width:400px;height:400px;background:#6600ff;opacity:.07;top:40%;left:60%;--dx:-60px;--dy:90px;--ds:1.3;animation-duration:14s;"></div>
+  <div class="neon-orb" style="width:350px;height:350px;background:#ff00aa;opacity:.07;top:65%;left:5%;--dx:50px;--dy:-60px;--ds:.9;animation-duration:9s;"></div>
+  <div class="neon-orb" style="width:450px;height:450px;background:#0044ff;opacity:.05;top:25%;left:35%;--dx:40px;--dy:100px;--ds:1.1;animation-duration:16s;"></div>
+  <div class="neon-orb" style="width:300px;height:300px;background:#ff44aa;opacity:.06;top:80%;left:70%;--dx:-30px;--dy:-40px;--ds:1.0;animation-duration:11s;"></div>
+</div>
+<div class="neon-scanlines" id="neon-scanlines" style="z-index:21;"></div>
+<div class="neon-edges"     id="neon-edges"     style="z-index:21;"></div>
+
+
+  <!-- ══ SECTION 1: Video ══ -->
+  <div class="section-video">
+    <div class="hearts-bg" id="hearts-bg"></div>
+    <video id="bg-video" autoplay loop muted playsinline>
+      <source src="https://k.top4top.io/m_3736c4aip1.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+    <div class="video-content">
+      <div class="res-top-text">❤️ قررت افرحك بطريقتي ❤️</div>
+      <div class="res-name-row">
+        <span class="res-heart">❤️</span>
+        <span class="res-name" id="result-name"></span>
+        <span class="res-heart">❤️</span>
+      </div>
+      <div class="res-line">❤️ كل سنة وانتي منورة حياتي ❤️</div>
+      <div class="res-bottom">❤️ حياتي ابتدت بيكي ❤️</div>
+    </div>
+    <div class="scroll-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10l5 5 5-5"/></svg>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 2: Date + Counter ══ -->
+  <div class="scroll-section">
+
+    <div class="fade-box" data-obs>
+      <div class="r-box">
+        <div class="box-label">اللحظة اللي مش هنساها</div>
+        ❤️ اول مرة اتقابلنا ❤️
+      </div>
+    </div>
+
+    <div class="fade-box d1" data-obs>
+      <div class="r-box">
+        <div class="box-label">📅 التاريخ</div>
+        <div class="date-value">📅 23 / 4 / 2026</div>
+      </div>
+    </div>
+
+    <div class="fade-box d2" data-obs>
+      <div class="big-title"> بداية عمري معاكي❤️</div>
+    </div>
+
+    <div class="fade-box d3" data-obs>
+      <div class="counter-box">
+        <div class="counter-label">🕐 هيفضل شغال طول ما احنا مع بعض ❤️</div>
+        <div class="counter-grid">
+          <div class="unit-box"><span class="unit-num" id="c-years">0</span><span class="unit-lbl">سنة</span></div>
+          <div class="unit-box"><span class="unit-num" id="c-months">0</span><span class="unit-lbl">شهر</span></div>
+          <div class="unit-box"><span class="unit-num" id="c-days">0</span><span class="unit-lbl">يوم</span></div>
+          <div class="unit-box"><span class="unit-num" id="c-hours">0</span><span class="unit-lbl">ساعة</span></div>
+        </div>
+        <div class="counter-grid-2">
+          <div class="unit-box"><span class="unit-num" id="c-mins">0</span><span class="unit-lbl">دقيقة</span></div>
+          <div class="unit-box"><span class="unit-num" id="c-secs">0</span><span class="unit-lbl">ثانية</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ SECTION 3: Feelings + Flip Cards ══ -->
+  <div class="scroll-section">
+
+    <div class="fade-box" data-obs>
+      <div class="feel-title">اقفي هنا شوية متجريش 😄</div>
+    </div>
+
+    <div class="fade-box d1" data-obs>
+      <div class="feel-box">
+        <span class="feel-icon">♥️</span>
+        بحبك
+        <span class="feel-icon">♥️</span>
+      </div>
+    </div>
+
+    <div class="fade-box d2" data-obs>
+      <div class="feel-box">
+        <span class="feel-icon">✨</span>
+        بموت فيكي
+        <span class="feel-icon">✨</span>
+      </div>
+    </div>
+
+    <div class="fade-box d3" data-obs>
+      <div class="feel-box">
+        <span class="feel-icon">🤍</span>
+        بعشقك
+        <span class="feel-icon">🤍</span>
+      </div>
+    </div>
+
+    <div class="fade-box d4" data-obs>
+      <div class="flip-section-title">❤️ دوسي على الكروت ❤️ 😉</div>
+    </div>
+    <div class="fade-box d5" data-obs>
+      <div class="flip-hint">اضغطي على كل كارت تشوفي رسالة 💌</div>
+    </div>
+
+    <div class="fade-box d6" data-obs>
+      <div class="cards-grid">
+
+        <!-- Card 1 -->
+        <div class="flip-card-wrap">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-front">
+              <span class="flip-front-icon">♥️</span>
+              <span class="flip-front-text">أول كارت</span>
+            </div>
+            <div class="flip-back">
+              <span class="flip-back-text">كل يوم بحبك أكتر من اللي قبله 💕</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flip-card-wrap">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-front">
+              <span class="flip-front-icon">♥️</span>
+              <span class="flip-front-text">تاني كارت</span>
+            </div>
+            <div class="flip-back">
+              <span class="flip-back-text">كل سنة وانتي أغلى حاجة في حياتي 🌹</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flip-card-wrap">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-front">
+              <span class="flip-front-icon">♥️</span>
+              <span class="flip-front-text">تالت كارت</span>
+            </div>
+            <div class="flip-back">
+              <span class="flip-back-text">وانتي جنبي كل حاجة بتبقى تمام ❤️</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="flip-card-wrap">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-front">
+              <span class="flip-front-icon">♥️</span>
+              <span class="flip-front-text" style="font-size:.85rem;line-height:1.4;">معايا يا روح قلبي ونفضل مع بعض العمركله</span>
+            </div>
+            <div class="flip-back">
+              <span class="flip-back-text">مش هتلاقي حد يحبك زيي، وأنا مش هلاقي غيرك 🤍💗</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="fade-box" data-obs style="transition-delay:.95s">
+      <button class="back-btn" onclick="goBack()">← رجوع</button>
+    </div>
+
+  </div>
+
+  <!-- ══ SECTION 4: Photo Cards ══ -->
+  <div class="photo-section">
+
+     <div class="photo-card" data-photo>
+      <img src="https://k.top4top.io/p_3730a4hg41.jpg" alt="" onerror="this.parentElement.style.display='none'">
+      <div class="photo-card-caption">😍🥰 ببص ف عينيك بنسى الدنيا</div>
+    </div>
+
+    <div class="photo-card" data-photo>
+      <img src="https://h.top4top.io/p_3730a8opw1.jpg" alt="" onerror="this.parentElement.style.display='none'">
+      <div class="photo-card-caption">🤍💕 ما هو مفيش جمال كدا بردو</div>
+    </div>
+
+    <div class="photo-card" data-photo>
+      <img src="https://h.top4top.io/p_37302ewei1.jpg" alt="" onerror="this.parentElement.style.display='none'">
+      <div class="photo-card-caption">😍 اكسجين ياجدعان</div>
+    </div>
+
+    <div class="photo-card" data-photo>
+      <img src="https://j.top4top.io/p_3736e6hnj1.jpg" alt="" onerror="this.parentElement.style.display='none'">
+      <div class="photo-card-caption">💪❤️ موزتي حقها تدلع</div>
+    </div>
+
+    <div class="photo-card" data-photo>
+      <video src="https://j.top4top.io/p_3736e6hnj1.jpg" playsinline preload="metadata" loop muted volume="0" data-autovideo style="width:100%;height:260px;object-fit:cover;display:block;background:#000;" onerror="this.parentElement.style.display='none'"></video>
+      <div class="photo-card-caption">❤️ بحبك يا نورعيني</div>
+    </div>
+
+    <div class="photo-card" data-photo>
+      <video src="https://j.top4top.io/p_3736e6hnj1.jpg" playsinline preload="metadata" loop muted volume="0" data-autovideo style="width:100%;height:260px;object-fit:cover;display:block;background:#000;" onerror="this.parentElement.style.display='none'"></video>
+      <div class="photo-card-caption">😂❤️ الترينداالات بتاعتنا دي</div>
+    </div>
+
+    <div class="photo-card" data-photo>
+      <video src="https://k.top4top.io/p_3730a4hg41.jpg" playsinline preload="metadata" loop muted volume="0" data-autovideo style="width:100%;height:260px;object-fit:cover;display:block;background:#000;" onerror="this.parentElement.style.display='none'"></video>
+      <div class="photo-card-caption">❤️ بنتي قبل ماتكوني حبيبتي</div>
+    </div>
+
+    <div class="photo-card" data-photo>
+      <video src="https://k.top4top.io/p_3730a4hg41.jpg" playsinline preload="metadata" loop muted volume="0" data-autovideo style="width:100%;height:260px;object-fit:cover;display:block;background:#000;" onerror="this.parentElement.style.display='none'"></video>
+      <div class="photo-card-caption">❤️❤️ انتي العيد وانتي فرحتي</div>
+    </div>
+
+    <div class="photo-card" data-photo>
+      <video src="https://k.top4top.io/p_3730a4hg41.jpg" playsinline preload="metadata" loop muted volume="0" data-autovideo style="width:100%;height:260px;object-fit:cover;display:block;background:#000;" onerror="this.parentElement.style.display='none'"></video>
+      <div class="photo-card-caption">❤️ بحبك دي قلبلة أوي عليكي انا بعشقك</div>
+    </div>
+
+    <div class="photo-card" data-photo>
+      <video src="https://k.top4top.io/p_3730a4hg41.jpg" playsinline preload="metadata" loop muted volume="0" data-autovideo style="width:100%;height:260px;object-fit:cover;display:block;background:#000;" onerror="this.parentElement.style.display='none'"></video>
+      <div class="photo-card-caption">😍🥰 ببص ف عينيك بنسى الدنيا</div>
+    </div>
+
+  </div>
+
+  <!-- ══ SECTION 5: Questions Game ══ -->
+  <div class="scroll-section" id="questions-section">
+    <div class="fade-box" data-obs>
+      <div class="feel-title"> فقرة الأسئلة يلا ❤️<br>❤️❤️❤️❤️❤️</div>
+    </div>
+    <div class="fade-box d2" data-obs>
+      <button class="game-btn" onclick="openChat()">
+        🎮 يلا ادخلي اللعبة 🔥
+      </button>
+    </div>
+    <div class="fade-box d3" data-obs>
+      <div class="locked-box" onclick="openQGame()">
+        <span class="locked-icon">🤍</span>
+        <span class="locked-text">لسه مخلصتش دوسي هنا 😂🤩</span>
+        <span class="locked-arrow">❯</span>
+      </div>
+    </div>
+    <div class="fade-box d4" data-obs style="font-size:.7rem;color:#a855f788;text-align:center;">DESIGNED WITH LOVE BY Refo</div>
+  </div>
+
+</div><!-- end result-page -->
+
+<!-- ══ QUESTIONS GAME OVERLAY ══ -->
+<div id="qgame-overlay" style="display:none;">
+
+  <!-- floating hearts -->
+  <div class="qg-hearts" id="qg-hearts"></div>
+
+  <!-- close btn -->
+  <button class="qg-close-btn" onclick="closeQGame()">✕</button>
+
+  <!-- intro screen -->
+  <div id="qg-intro">
+    <span class="qg-intro-icon">💝</span>
+    <div class="qg-intro-title">فقرة الأسئلة السرية 🔓</div>
+    <div class="qg-intro-sub">كل إجابة هتجاوبيها هتتحفظ<br>😆😏❤️ وهشوفها</div>
+    <button class="qg-start-btn" onclick="startQGame()">يلا نبدأ ❯</button>
+  </div>
+
+  <!-- question card -->
+  <div id="qg-question">
+    <div class="qg-progress" id="qg-progress"></div>
+    <div class="qg-card">
+      <span class="qg-q-icon" id="qg-icon">💬</span>
+      <div class="qg-q-text" id="qg-qtext"></div>
+      <textarea class="qg-textarea" id="qg-answer" placeholder="اكتبي إجابتك هنا من قلبك..."></textarea>
+      <button class="qg-confirm-btn" id="qg-confirm-btn" onclick="confirmAnswer()">✅ تأكيد</button>
+    </div>
+  </div>
+
+  <!-- success flash -->
+  <div id="qg-success">
+    <div class="qg-check-wrap">
+      <svg class="qg-check-svg" viewBox="0 0 52 52">
+        <path class="qg-check-path" d="M14 27 L22 35 L38 19"/>
+      </svg>
+    </div>
+    <div class="qg-saved-text"><span class="qg-sparkle">✨</span> تم الحفظ! <span class="qg-sparkle">✨</span></div>
+  </div>
+
+  <!-- done screen -->
+  <div id="qg-done">
+    <span class="qg-done-icon">🎉</span>
+    <div class="qg-done-title">خلصتي كل الأسئلة! 💕</div>
+    <div class="qg-done-sub">شكراً يا حبيبتي على إجاباتك الحلوة ♥️</div>
+    <button class="qg-done-btn" onclick="closeQGame()">إغلاق ✕</button>
+  </div>
+
+</div>
+
+<!-- ══ CHAT PAGE ══ -->
+<div id="chat-page">
+
+  <!-- notification -->
+  <div class="chat-notif" id="chat-notif">
+    <div class="notif-avatar">💬</div>
+    <div class="notif-body">
+      <div class="notif-name">حبيبك ♥️</div>
+      <div class="notif-msg">اي رايك 😍❤️</div>
+    </div>
+    <button class="notif-reply-btn" onclick="showChatMessages()">اضغط للرد</button>
+  </div>
+
+  <!-- chat messages -->
+  <div class="chat-messages-wrap" id="chat-messages-wrap">
+    <div class="chat-header">
+      <button class="chat-close-btn" onclick="closeChat()">✕</button>
+      <div class="chat-header-info">
+        <div class="chat-header-name">حبيبك ♥️</div>
+        <div class="chat-header-status">متصل الآن 🟢</div>
+      </div>
+      <div class="chat-header-avatar">💗</div>
+    </div>
+
+    <div class="chat-msgs" id="chat-msgs">
+      <!-- messages appear here -->
+    </div>
+
+    <div class="chat-input-row">
+      <button class="chat-voice-btn">🎤</button>
+      <input class="chat-input" id="chat-input" type="text" placeholder="اكتب رسالتك...">
+      <button class="chat-send-btn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
